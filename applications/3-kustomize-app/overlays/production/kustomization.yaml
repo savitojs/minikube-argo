@@ -1,4 +1,3 @@
----
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -8,26 +7,27 @@ metadata:
 namespace: kustomize-prod
 
 resources:
-  - ../../base
-  - ingress.yaml
+- ../../base
+- ingress.yaml
 
-patchesStrategicMerge:
-  - deployment-patch.yaml
 
 configMapGenerator:
-  - name: nginx-config
-    behavior: replace
-    files:
-      - index.html
+- behavior: replace
+  files:
+  - index.html
+  name: nginx-config
 
-commonLabels:
-  environment: production
 
 replicas:
-  - name: nginx-app
-    count: 5
+- count: 5
+  name: nginx-app
 
 images:
-  - name: nginx
-    newTag: 1.25.3-alpine
-
+- name: nginx
+  newTag: 1.25.3-alpine
+labels:
+- includeSelectors: true
+  pairs:
+    environment: production
+patches:
+- path: deployment-patch.yaml
