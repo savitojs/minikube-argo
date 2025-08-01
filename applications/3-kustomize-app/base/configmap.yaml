@@ -1,0 +1,43 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  labels:
+    app: nginx-app
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name localhost;
+        
+        location / {
+            root /usr/share/nginx/html;
+            index index.html index.htm;
+        }
+        
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Minikube ArgoCD Demo</title>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 40px; }
+            .container { text-align: center; }
+            .title { color: #2196F3; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1 class="title">Welcome to Minikube ArgoCD</h1>
+            <p>This application is deployed using GitOps with ArgoCD and Kustomize</p>
+            <p>Environment: Base Configuration</p>
+        </div>
+    </body>
+    </html>

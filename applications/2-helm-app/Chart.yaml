@@ -1,0 +1,11 @@
+apiVersion: v2
+name: simple-web-app
+description: A simple web application Helm chart for ArgoCD demo
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
+keywords:
+  - web
+  - nginx
+  - demo
+
