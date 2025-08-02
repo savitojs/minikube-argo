@@ -8,6 +8,7 @@ namespace: kustomize-dev
 
 resources:
   - ../../base
+  - ingress.yaml
 
 namePrefix: dev-
 

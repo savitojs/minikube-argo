@@ -3,8 +3,8 @@ configs:
   params:
     server.insecure: true
   repositories:
-    gitlab.cee.redhat.com:
-      url: https://gitlab.cee.redhat.com/devhub/demos/minikube-argo.git
+    github.com:
+      url: https://github.com/savitojs/minikube-argo.git
       insecure: "true"
       insecureIgnoreHostKey: "true"
   cm:

@@ -222,6 +222,47 @@ kubectl apply -f argocd-infra/applications/3b-kustomize-prod.yaml
 
 Notice how the same base application gets different configurations for development and production environments.
 
+### Accessing the Kustomize applications
+
+After deploying the kustomize applications, you can access them using several methods:
+
+**Using curl with Host headers:**
+
+```bash
+# Access development environment
+curl -H "Host: nginx-dev.local" http://`minikube ip`
+
+# Access production environment
+curl -H "Host: nginx-prod.local" http://`minikube ip`
+```
+
+**Using browser access:**
+
+Add minikube IP to your `/etc/hosts` file for browser access:
+
+```bash
+# Get minikube IP and add to /etc/hosts
+echo "`minikube ip` nginx-dev.local nginx-prod.local" | sudo tee -a /etc/hosts
+
+# Now you can access in browser:
+# http://nginx-dev.local
+# http://nginx-prod.local
+```
+
+**Using port-forward:**
+
+```bash
+# Port-forward development environment
+kubectl port-forward svc/nginx-dev 8081:80 -n nginx-dev
+
+# Port-forward production environment
+kubectl port-forward svc/nginx-prod 8082:80 -n nginx-prod
+
+# Access via:
+# http://localhost:8081 (dev)
+# http://localhost:8082 (prod)
+```
+
 ### App of Apps pattern
 
 ```bash

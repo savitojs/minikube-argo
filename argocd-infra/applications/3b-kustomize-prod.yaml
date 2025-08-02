@@ -10,7 +10,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://gitlab.cee.redhat.com/devhub/demos/minikube-argo.git
+    repoURL: https://github.com/savitojs/minikube-argo.git
     targetRevision: HEAD
     path: applications/3-kustomize-app/overlays/production
   destination:
