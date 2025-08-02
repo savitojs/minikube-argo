@@ -4,6 +4,8 @@ kind: Application
 metadata:
   name: helm-app
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io/foreground
 spec:
   project: default
   source:
@@ -23,4 +25,3 @@ spec:
       - CreateNamespace=true
       - PrunePropagationPolicy=foreground
       - PruneLast=true
-

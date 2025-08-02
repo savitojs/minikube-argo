@@ -27,3 +27,4 @@ affinity: {}
 env:
   APP_NAME: "Helm Demo App"
   ENVIRONMENT: "development"
+

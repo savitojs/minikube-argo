@@ -7,27 +7,27 @@ metadata:
 namespace: kustomize-prod
 
 resources:
-- ../../base
-- ingress.yaml
+  - ../../base
+  - ingress.yaml
 
+namePrefix: prod-
 
 configMapGenerator:
-- behavior: replace
-  files:
-  - index.html
-  name: nginx-config
-
+  - behavior: replace
+    files:
+      - index.html
+    name: nginx-config
 
 replicas:
-- count: 5
-  name: nginx-app
+  - count: 5
+    name: nginx-app
 
 images:
-- name: nginx
-  newTag: 1.25.3-alpine
+  - name: nginx
+    newTag: 1.25.3-alpine
 labels:
-- includeSelectors: true
-  pairs:
-    environment: production
+  - includeSelectors: true
+    pairs:
+      environment: production
 patches:
-- path: deployment-patch.yaml
+  - path: deployment-patch.yaml
