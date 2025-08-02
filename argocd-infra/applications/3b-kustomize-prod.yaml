@@ -4,6 +4,7 @@ kind: Application
 metadata:
   name: kustomize-prod
   namespace: argocd
+  # Added finalizer to make sure resource gets deleted when deployed via apps-of-apps pattern
   finalizers:
     - resources-finalizer.argocd.argoproj.io/foreground
 spec:
